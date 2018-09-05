@@ -1,8 +1,25 @@
 Welcome to the porousMultiphaseFoam wiki!
 
 
-Solver list
-===========
+Solvers
+=======
 
+- `anisoImpesFoam <main_anisoImpesFoam>`__ (TODO)
+- `groundwater2DFoam <main_groundwater2DFoam>`__ (TODO)
+- `groundwaterFoam <main_groundwaterFoam>`__ (TODO)
+- `groundwaterTransportFoam <main_groundwaterTransportFoam>`__ (TODO)
+- `impesFoam <main_impesFoam>`__ (TODO)
+- `porousScalarTransportFoam <main_porousScalarTransportFoam>`__ (TODO)
 
--  `groundwater2DFoam <main_groundwater2DFoam>`__  (IHM)
+Utilities
+=========
+
+- `darcyFoam <main_darcyFoam>`__ (TODO)
+- `setBoundaryHeadPressure <main_setBoundaryHeadPressure>`__ (TODO)
+- `setFieldsFromXY <main_setFieldsFromXY>`__ (TODO)
+
+Libraries
+=========
+
+- `porousBoundaryConditions <main_porousBoundaryConditions>`__ (TODO)
+- `porousModels <main_porousModels>`__ (TODO)
