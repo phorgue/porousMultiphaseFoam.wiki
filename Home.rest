@@ -1,1 +1,8 @@
 Welcome to the porousMultiphaseFoam wiki!
+
+
+Solver list
+===========
+
+
+-  `groundwater2DFoam <main_groundwater2DFoam>`__  (IHM)
