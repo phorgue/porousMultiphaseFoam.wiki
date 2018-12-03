@@ -18,7 +18,8 @@ The file should be a RectangularMatrix i.e. in the form :
 
 with N the number of given points.
 
-### Usage
+Usage
+-----
 
 .. code::
 
