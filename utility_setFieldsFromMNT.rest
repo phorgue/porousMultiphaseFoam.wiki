@@ -22,7 +22,7 @@ Usage
 
 .. code::
 
-    setFieldsFromMNT -file MNTfile -field field_to_initialize -offset offset_value
+    setFieldsFromMNT -file MNTfile -field field_to_initialize
 
 Options
 -------
@@ -31,11 +31,13 @@ Options
 
 `-field` : **required** to specificy the field to interpolate
 
-`-folder` : **optional** <_constant_> to specify the folder containing fields.
+`-folder` : **optional** <*constant*> to specify the folder containing field.
 
-`-offset` : **optional** <_0_> to add an offset to the interpolated value
+`-offset` : **optional** <*0*> to add an offset to the interpolated value
 
 Restrictions
 ------------
 
 - the interpolated field should be a **volScalarField** 
+
+`Return to porousMultiphaseFoam main page <Home>`__
