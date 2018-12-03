@@ -4,7 +4,7 @@ Description
 Initialize a given field y performing linear interpolation using 
 values given as table **(x,y,value)**
 
-The file should be a RectangularMatrix i.e. in the form : 
+The file should be a OpenFOAM **RectangularMatrix**, i.e. in the form : 
 
 .. code::
 
@@ -32,9 +32,9 @@ Options
 
 `-field` : **required** to specificy the field to interpolate
 
-`-folder` : **optional** <_constant_> to specify the folder containing fields.
+`-folder` : **optional** <*constant*> to specify the folder containing fields.
 
-`-offset` : **optional** <_0_> to add an offset to the interpolated value
+`-offset` : **optional** <*0*> to add an offset to the interpolated value
 
 Restrictions
 ------------
@@ -42,6 +42,5 @@ Restrictions
 - The interpolated field should be a **volScalarField**. 
 
 - Only **x** and **y** values of the cell position are used for interpolation.
-
 
 `Return to porousMultiphaseFoam main page <Home>`__
