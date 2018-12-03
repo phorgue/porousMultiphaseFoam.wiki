@@ -10,7 +10,7 @@ MNT file which should be in the form :
     x2 y2 zn2
     ...
     xn zm z(nXm)
-__
+
 with x sorted in ascending order.
 
 ### Usage
