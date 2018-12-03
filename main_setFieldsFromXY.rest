@@ -1,8 +1,12 @@
-###  Description
+Description
+-----------
+
 Initialize a given field y performing linear interpolation using 
 values given as table **(x,y,value)**
 
 The file should be a RectangularMatrix i.e. in the form : 
+
+.. code::
 
     N 3
     (
@@ -15,9 +19,14 @@ The file should be a RectangularMatrix i.e. in the form :
 with N the number of given points.
 
 ### Usage
-`setPermeabilityFieldFromXY -file inputFile_file -field fied_to_interpolate`
 
-### Options
+.. code::
+
+    setPermeabilityFieldFromXY -file inputFile_file -field fied_to_interpolate
+
+Options
+-------
+
 `-file` : **required** to specificy the MNT file used for bi-linear interpolation
 
 `-field` : **required** to specificy the field to interpolate
@@ -26,7 +35,8 @@ with N the number of given points.
 
 `-offset` : **optional** <_0_> to add an offset to the interpolated value
 
-### Restrictions
+Restrictions
+------------
 
 - The interpolated field should be a **volScalarField**. 
 
