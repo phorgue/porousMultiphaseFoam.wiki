@@ -16,7 +16,7 @@ Utilities
 
 - `darcyFoam <main_darcyFoam>`__ (TODO)
 - `setBoundaryHeadPressure <main_setBoundaryHeadPressure>`__ (TODO)
-- `setFieldsFromXY <main_setFieldsFromXY>`__ (TODO)
+- `setFieldsFromXY <utility_setFieldsFromXY>`__
 - `setFieldsFromMNT <utility_setFieldsFromMNT>`__
 
 Libraries
