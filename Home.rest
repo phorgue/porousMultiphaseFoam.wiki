@@ -9,7 +9,7 @@ Solvers
 - `groundwaterFoam <main_groundwaterFoam>`__ (TODO)
 - `groundwaterTransportFoam <main_groundwaterTransportFoam>`__ (TODO)
 - `impesFoam <main_impesFoam>`__ (TODO)
-- `porousScalarTransportFoam <main_porousScalarTransportFoam>`__ (TODO)
+- `porousScalarTransportFoam <main_porousScalarTransportFoam>`__
 
 Utilities
 =========
