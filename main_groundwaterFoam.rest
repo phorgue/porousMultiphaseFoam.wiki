@@ -1,6 +1,91 @@
-Main page for groundwater2DFoam solver
-======================================
+Main page for stationaryGroundwater2DFoam solver
+================================================
 
-TODO
+Description
+-----------
+Stationary solver for free-surface flow in porous media
+
+Solver uses the OpenFOAM "SIMPLE" structure even if equation solver is 
+
+Configuration files
+-------------------
+
+**constant/transportProperties**
+
+.. code::
+
+  eps eps [0 0 0 0 0 0 0] 0.27; // porosity (can be volScalarField in constant/)
+
+  infiltration infiltration [0 1 -1 0 0 0 0] 0.27; // infiltration velocity (can be volScalarField in 0/)
+
+  nu nu [0 2 -1 0 0 0 0] 1.0e-06; // fluid kinematic viscosity
+
+  fileMNT mnt.xyz; // mnt file read by solver (optional, used if forcingPotential=fixedMNT)
+
+  forcingPotential fixed; // forcing potential mode (fixedValue or fixedMNT)
+
+  fixedPotentialList // list of the fixed potential positions (and values if forcingPotential=fixedValue) 
+  (
+      ( (584256.50 2413589.00 1) 145.2)
+      ( (584556.50 2413889.00 1) 149.3)
+  );
+
+**system/fvSolution**
+
+.. code::
+
+  solvers
+  {
+      potential
+      {
+          solver          PCG;
+          preconditioner  DIC;
+          tolerance       1e-12;
+          relTol          0;
+      }
+
+  }
+
+  SIMPLE
+  {
+      nNonOrthogonalCorrectors 0;
+
+      residualControl
+      {
+          potential          1e-10; //residual control for solving potential
+      }
+  }
+
+  relaxationFactors
+  {
+      fields
+      {
+          potential          0.5; // relaxation factor for solving 0.5
+      }
+  }
+  
+
+Required fields
+---------------
+
+- **0/potential** : The potential field
+
+- **0/U** : The velocity field
+
+- **constant/K** : permeability field 
+
+- **constant/z0** : height of the impermeable layer
+
+Optional fields
+---------------
+
+- **0/eps** : porosity field (replace infiltration in in transport properties)
+
+- **0/infiltration** : infiltration velocity field (replace infiltration in in transport properties)
+
+Computed fields
+---------------
+
+- **0/hwater** : water height in the watershed
 
 `Return to porousMultiphaseFoam main page <Home>`__
