@@ -1,0 +1,24 @@
+Main page for fixedFlux BC
+==========================
+
+Description
+-----------
+This boundary condition provides a fixed value condition for a given variable **C** calculated as: **C = fixedFluxValue / totalFluxBC**
+
+Usage
+-----
+
+.. code::
+
+    <patchName>
+    {
+        type            fixedFlux;
+        fixedFluxValue  50;
+        phiName         phi; // optional (phi by default)
+        value           uniform 0; // optional initial value (necessary for paraview display)
+    }
+
+Comments
+--------
+
+The keyword **fixedFlux** is recognized by the dispersion models of the toolbox (such as **alphaDispersion**) which set the dispersion coefficient **Deff** equal to zero along the boundary **fixedFlux** to ensure that fixedFluxValue is correctly injected.
