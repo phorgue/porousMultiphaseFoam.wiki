@@ -24,4 +24,7 @@ Libraries
 =========
 
 - `porousBoundaryConditions <main_porousBoundaryConditions>`__ (TODO)
+
+  - `fixedFlux <main_fixedFlux>`__
+
 - `porousModels <main_porousModels>`__ (TODO)
