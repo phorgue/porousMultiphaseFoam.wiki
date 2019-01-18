@@ -28,3 +28,7 @@ Libraries
   - `fixedFlux <main_fixedFlux>`__
 
 - `porousModels <main_porousModels>`__ (TODO)
+
+- toolsGIS
+
+  - `eventFile <main_eventFile>`__
