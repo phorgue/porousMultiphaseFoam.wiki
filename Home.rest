@@ -31,4 +31,4 @@ Libraries
 
 - toolsGIS
 
-  - `eventFile <eventFile class>`__
+  - `eventFile <main_eventFile>`__
