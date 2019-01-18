@@ -1,0 +1,30 @@
+Description
+-----------
+
+Event file handler/reader for the porousMultiphaseFoam toolbox which contain 'm' dates with 'n' infiltration points where infiltration (or source term) is expressed in m3/s (for fluid source term) or kg/s (for solute source term).
+
+
+Format
+------
+
+The class reads the file :
+
+.. code::
+
+    date time_1
+    x1 y1 z1 infiltration_1_1
+    x2 y2 z2 infiltration_1_2
+    ...
+    xn yn zn infiltration_1_n
+    date time_2
+    x1 y1 z1 infiltration_2_1
+    x2 y2 z2 infiltration_2_2
+    ...
+    date time_m
+    ...
+    xn yn zn infiltration_m_n
+
+Usage
+-----
+
+The event file can be used in **groundwaterFoam** and **groundwater2DFoam**
