@@ -5,7 +5,7 @@ Description
 -----------
 Stationary solver for free-surface flow in porous media
 
-Solver uses the OpenFOAM "SIMPLE" structure even if equation solver is 
+Solver uses the OpenFOAM "SIMPLE" structure
 
 Configuration files
 -------------------
