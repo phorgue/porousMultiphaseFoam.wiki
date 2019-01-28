@@ -60,7 +60,7 @@ Configuration files
   {
       fields
       {
-          potential          0.5; // relaxation factor for solving 0.5
+          potential          0.5; // relaxation factor for updating solution
       }
   }
   
@@ -79,7 +79,7 @@ Required fields
 Optional fields
 ---------------
 
-- **0/eps** : porosity field (replace infiltration in in transport properties)
+- **0/eps** : porosity field (replace eps in in transport properties)
 
 - **0/infiltration** : infiltration velocity field (replace infiltration in in transport properties)
 
