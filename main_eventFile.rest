@@ -42,4 +42,12 @@ or
 Restrictions
 ------------
 
-The event file can be used in **groundwaterFoam** and **groundwater2DFoam**
+The event file can be used in:
+
+- **groundwaterFoam**
+
+- **groundwater2DFoam**
+
+- **porousScalarTransportFoam**
+
+- **porousScalarTransport2DFoam**
