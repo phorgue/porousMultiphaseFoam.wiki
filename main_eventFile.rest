@@ -32,6 +32,12 @@ To use event file, you should specify the file in **transportProperties** as
 
   eventFile "path/to/the/eventFile";
 
+or 
+
+.. code::
+
+  eventFile path/to/the/eventFile;
+
 
 Restrictions
 ------------
