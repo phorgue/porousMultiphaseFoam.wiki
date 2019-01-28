@@ -1,0 +1,85 @@
+Main page for stationaryGroundwaterFoam solver
+==============================================
+
+Description
+-----------
+
+Stationary solver for groundwater flow in porous media (Richards' equation)
+
+Solver uses the OpenFOAM "SIMPLE" structure.
+
+Permeability is isotropic.
+
+Configuration files
+-------------------
+
+**constant/transportProperties**
+
+.. code::
+
+  thetamin  thetamin [0 0 0 0 0 0 0] 0.102; // minimal saturation
+  thetamax thetamax [0 0 0 0 0 0 0] 0.368; // maximal saturation
+	
+  phase.theta
+  {
+      rho	rho [1 -3 0 0 0 0 0] 1e3; // density of the fluid
+      mu	mu [1 -1 -1 0 0 0 0] 1e-3; // dynamic viscosity of the fluid
+  }
+
+  relativePermeabilityModel  VanGenuchten;
+
+  capillarityModel	VanGenuchten;
+
+  VanGenuchtenCoeffs // parameters of the Van Genuchten kr/pc model
+  {   
+      m	0.5;
+      alpha 3.35;
+  }
+
+**system/fvSolution**
+
+.. code::
+
+  solvers
+  {
+      "h"
+      {
+          solver          PCG;
+          preconditioner  DIC;
+          tolerance       1e-12;
+          relTol          0;
+      }
+  }
+
+  SIMPLE
+  {
+      residualControl
+      {
+          h          1e-10; //residual control for solving potential
+      }
+  }
+
+  relaxationFactors
+  {
+      fields
+      {
+          h          0.1; // relaxation factor for solving updating solution
+      }
+  }
+
+
+Required fields
+---------------
+
+- **0/h** : The potential field
+
+- **0/Utheta** : The velocity field
+
+- **constant/g** : gravity field 
+
+- **constant/K** : permeability field 
+
+Optional fields
+---------------
+
+- **0/thetamin** and **0/thetamax** : spatialized minimal and maximal saturation (replaces thetamin and thetamax in **transportProperties**)
