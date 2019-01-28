@@ -11,6 +11,7 @@ Solvers
 - `impesFoam <main_impesFoam>`__ (TODO)
 - `porousScalarTransportFoam <main_porousScalarTransportFoam>`__
 - `stationaryGroundwater2DFoam <main_stationaryGroundwater2DFoam>`__
+- `stationaryGroundwaterFoam <main_stationaryGroundwaterFoam>`__
 
 Utilities
 =========
