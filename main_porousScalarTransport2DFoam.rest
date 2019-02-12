@@ -37,6 +37,8 @@ Configuration files
     alphaT alphaT [0 1 0 0 0 0 0] 0.002; // transverse dispersivity
   }
 
+  eventFileMassFlowRate injectionFile.dat;
+
 Required fields
 ---------------
 
