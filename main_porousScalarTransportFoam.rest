@@ -36,7 +36,7 @@ Configuration files
     alphaT alphaT [0 1 0 0 0 0 0] 0.002; // transverse dispersivity
   }
 
-  eventFile injection.dat; // to specify event file for time-dependent source term
+  eventFileMassFlowRate injection.dat; // to specify event file for time-dependent source term
 
 Required fields
 ---------------
