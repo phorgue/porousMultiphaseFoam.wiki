@@ -58,8 +58,15 @@ Timestep managing
 -----------------
 
 The computation of timestep for next iteration is directly computed using last time variation dC/dt.
-The fo 
+The time step formula is
 
-$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}.$$
+.. code::
+
+  deltaT = max(dCmax_rel*gMax(C),dCmax_abs) / max(dC/dt)
+
+where relative **dCmax_rel** and absolute **dCmax_abs** are user-defined coefficient for time-stepping control, **gMax(C)** the maximal value of the field **C** and **max(dC/dt)** the maximal derivative on the last time step. 
+
+The timestep is generally computed based on a maximal relative variation between two times determined by the user (**dCmax_rel**) except if maximal concentration becomes two small (**gMax(C) < dCmax_abs/dCmax_rel**) which implies that time step is computed using the maximal absolute variation defined by user **dCmax_abs**.
+
 
 `Return to porousMultiphaseFoam main page <Home>`__
