@@ -54,4 +54,12 @@ Optional fields
 
 - Other spatially defined parameters : **alphaL** , **alphaT** , **eps**.
 
+Timestep managing
+-----------------
+
+The computation of timestep for next iteration is directly computed using last time variation dC/dt.
+The fo 
+
+$$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}.$$
+
 `Return to porousMultiphaseFoam main page <Home>`__
