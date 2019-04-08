@@ -22,6 +22,8 @@ The class reads the file :
     ...
     xn ym znm
 
+x and y values should be in ascending order with constant difference.
+
 Usage
 -----
 
@@ -43,6 +45,6 @@ Restrictions
 
 The MNT file can be used in:
 
-- **groundwaterFoam**
+- `groundwaterFoam <main_groundwaterFoam>`__
 
-- **groundwater2DFoam**
+- `groundwater2DFoam <main_groundwater2DFoam>`__
