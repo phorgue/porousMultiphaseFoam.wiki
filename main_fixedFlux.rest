@@ -7,7 +7,9 @@ This boundary condition provides a fixed value condition for a given variable **
 
     **C = (fixedFluxValue+eventValue) / totalFluxBC**
 
-where **fixedFluxValue** is a constant and **eventValue** a time-dependent fixed flux 
+where **fixedFluxValue** is a constant and **eventValue** a time-dependent fixed flux.
+
+As for all source term of the toolbox, negative values indicates that flow is going inside the domain.
 
 Usage
 -----
@@ -20,15 +22,13 @@ Usage
         fixedFluxValue  50;
         phiName         phi; // optional (phi by default)
         value           uniform 0; // optional initial value (necessary for paraview display)
-        event (
-          (0 10)
-          (10000 0)
-          ...
-          (1e+6 10)
-        );
     }
 
-keyword **event** is optional
+The event values are given in an event file whose name is specified in **transportProperties** as
+
+.. code::
+
+    eventFilePatchMassFlowRate "path/to/the/eventFile";
 
 Comments
 --------
