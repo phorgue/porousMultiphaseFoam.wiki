@@ -1,4 +1,4 @@
 Description
 -----------
 
-The is an abstract class used to handle/read the various event files for the porousMultiphaseFoam toolbox. This can be used to impose volumic or mass flow rate source inside the domain or on specified patch. It can be used to impose time variable uniform infiltration or specify user-defined time outputs.
+The is an general class used to handle/read the various event files for the porousMultiphaseFoam toolbox. This can be used to impose volumic or mass flow rate source inside the domain or on specified patch. It can be used to impose time variable uniform infiltration or specify user-defined time outputs.
