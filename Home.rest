@@ -9,7 +9,7 @@ Solvers
 - `groundwaterFoam <main_groundwaterFoam>`__ (TODO)
 - `groundwaterTransportFoam <main_groundwaterTransportFoam>`__ (TODO)
 - `impesFoam <main_impesFoam>`__ (TODO)
-- `porousScalarTransport2DFoam <main_porousScalarTransport2DFoam>`__
+- `porousScalarTransp ort2DFoam <main_porousScalarTransport2DFoam>`__
 - `porousScalarTransportFoam <main_porousScalarTransportFoam>`__
 - `stationaryGroundwater2DFoam <main_stationaryGroundwater2DFoam>`__
 - `stationaryGroundwaterFoam <main_stationaryGroundwaterFoam>`__
@@ -33,7 +33,7 @@ Libraries
 
 - toolsGIS
 
-  - eventFile
+  - `eventFile <main_eventFile>`__
 
     - `outputEventFile <main_outputEventFile>`__
 
