@@ -33,6 +33,14 @@ Libraries
 
 - toolsGIS
 
-  - `eventFile <main_eventFile>`__
+  - eventFile
+
+    - `outputEventFile <main_outputEventFile>`__
+
+    - `patchEventFile <main_patchEventFile>`__
+ 
+    - `sourceEventFile <main_sourceEventFile>`__
+
   - `MNTFile <main_MNTFile>`__
+
   - `XYFile <main_XYFile>`__
