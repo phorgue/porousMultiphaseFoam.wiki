@@ -1,0 +1,55 @@
+Description
+-----------
+
+Event file handler/reader for the porousMultiphaseFoam toolbox which contain *m* dates with *n* source points where (mass) flow rate is expressed in kg/s or m3/s. Source terms are applied in the closest cells to the given point. Intermediate values are computed by linear interpolation. Infiltration before time *1* and after time *m* is equal to 0. 
+
+Format
+------
+
+The class reads the file :
+
+.. code::
+
+    date time1
+    x1 y1 z1 sourceTerm11
+    x2 y2 z2 sourceTerm12
+    ...
+    xn yn zn sourceTerm1n
+    date time2
+    x1 y1 z1 sourceTerm21
+    x2 y2 z2 sourceTerm22
+    ...
+    date timem
+    ...
+    xn yn zn sourceTermmn
+
+Usage
+-----
+To use source event file, you should specify the file in **transportProperties** as
+
+.. code::
+
+    eventFileSourceFlowRate "path/to/the/eventFile";
+
+if considering a *flow rate source* and 
+
+.. code::
+
+    eventFileSourceMassFlowRate "path/to/the/eventFile";
+
+if considering a "mass flow rate source*.
+
+Restrictions
+------------
+
+The *source flow rate* event file can be used in:
+
+- `groundwater2DFoam <main_groundwater2DFoam>`__
+
+The *source mass flow rate* event file can be used in:
+
+- `porousScalarTransportFoam <main_porousScalarTransportFoam>`__
+
+- `porousScalar2DTransportFoam <main_porousScalar2DTransportFoam>`__
+
+
