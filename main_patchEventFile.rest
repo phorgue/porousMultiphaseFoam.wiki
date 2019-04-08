@@ -27,14 +27,11 @@ The class reads the file :
 
 Usage
 -----
-To use patch event file, you should specify the file in **transportProperties** as
+To use patch event file, you should specify the file in **controlDict** as
 
 .. code::
 
-    eventFilePatchMassFlowRate "path/to/the/eventFile";
-
-This is required by the boundary conditions **fixedFlux** but also by the solver to respect event
-time while computing time steps.
+    eventFileOutput "path/to/the/eventFile";
 
 Restrictions
 ------------
