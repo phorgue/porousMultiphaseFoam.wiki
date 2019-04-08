@@ -1,0 +1,39 @@
+Description
+-----------
+
+Event file handler/reader for the porousMultiphaseFoam toolbox which contains *m* dates used for time output instead of classical openfoam write management.
+
+Format
+------
+
+The class reads the file :
+
+.. code::
+
+    time1
+    time2
+    ...
+    timen
+
+Usage
+-----
+
+To use output event file, you should specify the file in **controlDict** as
+
+.. code::
+
+    eventFileOutput "path/to/the/eventFile";
+
+Restrictions
+------------
+
+The output file event can
+
+- `anisoImpesFoam <main_anisoImpesFoam>`__ (TODO)
+- `groundwater2DFoam <main_groundwater2DFoam>`__ (TODO)
+- `groundwaterFoam <main_groundwaterFoam>`__ (TODO)
+- `groundwaterTransportFoam <main_groundwaterTransportFoam>`__ (TODO)
+- `impesFoam <main_impesFoam>`__ (TODO)
+- `porousScalarTransport2DFoam <main_porousScalarTransport2DFoam>`__
+- `porousScalarTransportFoam <main_porousScalarTransportFoam>`__
+
