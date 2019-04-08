@@ -1,0 +1,48 @@
+Description
+-----------
+
+Event file handler/reader for the porousMultiphaseFoam toolbox which contains *m* dates with *n* flow rate values expressed in m3/s and attributed to a given patch name. Flow rate source terms are equally distributed over the surface of the given patch. Intermediate values are computed by linear interpolation. Flow rates before time *1* and after time *m* is equal to 0. 
+
+**Warning** : This class should be used with **fixedFlux** boundary condition.
+
+Format
+------
+
+The class reads the file :
+
+.. code::
+
+    date time1
+    x1 y1 z1 sourceTerm11
+    x2 y2 z2 sourceTerm12
+    ...
+    xn yn zn sourceTerm1n
+    date time2
+    x1 y1 z1 sourceTerm21
+    x2 y2 z2 sourceTerm22
+    ...
+    date timem
+    ...
+    xn yn zn sourceTermmn
+
+Usage
+-----
+To use patch event file, you should specify the file in **transportProperties** as
+
+.. code::
+
+    eventFilePatchMassFlowRate "path/to/the/eventFile";
+
+This is required by the boundary conditions **fixedFlux** but also by the solver to respect event
+time while computing time steps.
+
+Restrictions
+------------
+
+The *patch mass flow rate* event file can be used in:
+
+- `porousScalarTransportFoam <main_porousScalarTransportFoam>`__
+
+- `porousScalar2DTransportFoam <main_porousScalar2DTransportFoam>`__
+
+
