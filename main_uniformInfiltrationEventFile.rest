@@ -1,0 +1,35 @@
+Description
+-----------
+
+Event file handler/reader for the porousMultiphaseFoam toolbox which contain *m* dates with uniform infiltration values where infiltration is expressed in m/s. Intermediate values are computed by linear interpolation. Infiltration before time *1* and after time *m* is equal to 0. 
+
+Format
+------
+
+The class reads the file :
+
+.. code::
+
+    date time1
+    infiltration1
+    date time2
+    infiltration2
+    ...
+    date timem
+    infiltrationm
+
+
+Usage
+-----
+To use event file, you should specify the file in **transportProperties** as
+
+.. code::
+
+    eventFileInfiltration "path/to/the/eventFile";
+
+Restrictions
+------------
+
+The event file can be used in:
+
+- `groundwater2DFoam <main_groundwater2DFoam>`__
