@@ -1,13 +1,13 @@
-Main page for fixedFlux BC
+Main page for eventFlux BC
 ==========================
 
 Description
 -----------
 This boundary condition provides a fixed value condition for a given variable **C** calculated as:
 
-    **C = (fixedFluxValue+eventValue) / totalFluxBC**
+    **C = (constantValue+eventValue) / totalFluxBC**
 
-where **fixedFluxValue** is a constant and **eventValue** a time-dependent fixed flux.
+where **constantValue** is a constant and **eventValue** a time-dependent fixed flux.
 
 As for all source term of the toolbox, negative values indicates that flow is going inside the domain.
 
@@ -19,18 +19,23 @@ Usage
     <patchName>
     {
         type            fixedFlux;
-        fixedFluxValue  50;
+        constantValue   50;
+        eventFile       "/path/to/event/file.dat";
         phiName         phi; // optional (phi by default)
         value           uniform 0; // optional initial value (necessary for paraview display)
     }
 
-The event values are given in an event file whose name is specified in **transportProperties** as
+The event values are given in the event file **eventFile**.
+
+The file name can be specified in **transportProperties** as 
 
 .. code::
 
-    eventFilePatchMassFlowRate "path/to/the/eventFile";
+    eventFilePatch "path/to/the/eventFile";
+
+to force the solver to explictly compute solution at event times.
 
 Comments
 --------
 
-The keyword **fixedFlux** is recognized by the dispersion models of the toolbox (such as **alphaDispersion**) which set the dispersion coefficient **Deff** equal to zero along the boundary **fixedFlux** to ensure that fixedFluxValue is correctly injected.
+The keyword **eventFlux** is recognized by the dispersion models of the toolbox (such as **alphaDispersion**) which set the dispersion coefficient **Deff** equal to zero along the boundary **eventFlux** to ensure that fixed fluxes are correctly injected.
