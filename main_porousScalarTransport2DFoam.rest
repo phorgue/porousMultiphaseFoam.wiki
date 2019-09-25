@@ -55,4 +55,19 @@ Optional fields
 
 - Other spatially defined parameters : **alphaL** , **alphaT**
 
+Timestep managing
+-----------------
+
+The computation of timestep for next iteration is directly computed using last time variation dC/dt.
+The time step formula is
+
+.. code::
+
+  deltaT = max(dCmax*gMax(C),dCresidual) / max(dC/dt)
+
+where maximal relative **dCmax** and absolute residual **dCresidual** variations are user-defined coefficient for time-stepping control, **gMax(C)** the maximal value of the field **C** and **max(dC/dt)** the maximal derivative on the last time step. 
+
+The timestep is generally computed based on a maximal relative variation between two times determined by the user (**dCmax**) except if maximal concentration becomes two small (**gMax(C)*dCmax < dCresidual**) which implies that time step is computed using the maximal absolute variation defined by user **dCmax**. This is necessary to avoid very small timestep when concentration has been washed out for example.
+
+
 `Return to porousMultiphaseFoam main page <Home>`__
