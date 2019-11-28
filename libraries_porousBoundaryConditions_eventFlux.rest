@@ -38,9 +38,9 @@ Restrictions
 The **eventFlux** BC can be used with:
 
 - `groundwaterTransport2DFoam <solvers_groundwaterTransport2DFoam>`__
-- `groundwaterTransportFoam <main_groundwaterTransportFoam>`__
-- `porousScalarTransport2DFoam <main_porousScalarTransport2DFoam>`__
-- `porousScalarTransportFoam <main_porousScalarTransportFoam>`__
+- `groundwaterTransportFoam <solvers_groundwaterTransportFoam>`__
+- `porousScalarTransport2DFoam <solvers_porousScalarTransport2DFoam>`__
+- `porousScalarTransportFoam <solvers_porousScalarTransportFoam>`__
 
 
 `Return to porousMultiphaseFoam main page <Home>`__

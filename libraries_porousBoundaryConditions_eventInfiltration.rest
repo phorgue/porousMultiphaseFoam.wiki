@@ -32,10 +32,12 @@ Restrictions
 The **eventInfiltration** BC can be used with:
 
 - `anisoImpesFoam <solvers_anisoImpesFoam>`__
+- `groundwater2DFoam <solvers_groundwater2DFoam>`__
 - `groundwaterFoam <solvers_groundwaterFoam>`__
 - `groundwaterTransport2DFoam <solvers_groundwaterTransport2DFoam>`__
 - `groundwaterTransportFoam <solvers_groundwaterTransportFoam>`__
 - `impesFoam <solvers_impesFoam>`__
+- `stationaryGroundwater2DFoam <solvers_stationaryGroundwater2DFoam>`__
 - `stationaryGroundwaterFoam <solvers_stationaryGroundwaterFoam>`__
 
 

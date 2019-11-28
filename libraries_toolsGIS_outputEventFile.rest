@@ -30,15 +30,7 @@ To use output event file, you should specify the file in **controlDict** as
 Restrictions
 ------------
 
-The output file event can
-
-- `anisoImpesFoam <main_anisoImpesFoam>`__ (TODO)
-- `groundwater2DFoam <main_groundwater2DFoam>`__ (TODO)
-- `groundwaterFoam <main_groundwaterFoam>`__ (TODO)
-- `groundwaterTransportFoam <main_groundwaterTransportFoam>`__ (TODO)
-- `impesFoam <main_impesFoam>`__ (TODO)
-- `porousScalarTransport2DFoam <main_porousScalarTransport2DFoam>`__
-- `porousScalarTransportFoam <main_porousScalarTransportFoam>`__
+The output file event can be used by all solvers.
 
 
 `Return to porousMultiphaseFoam main page <Home>`__

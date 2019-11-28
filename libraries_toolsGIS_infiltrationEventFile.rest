@@ -6,6 +6,8 @@ Description
 
 Event file handler/reader for the porousMultiphaseFoam toolbox which contain *m* dates with uniform infiltration values where infiltration is expressed in m/s. Intermediate values are computed by linear interpolation. Infiltration before *time1* and after *timem* is equal to 0.
 
+Contrary to the **eventInfiltration** BC with imposes velocity at given patches, the **infiltrationEventFile** class converts the infiltration velocity as a volumic source term for 2D solvers.
+
 The class allows distributed infiltration with user-defined values given at all time for each cell (see **Format**). If the number of distributed value does not correspond to the size of the mesh, the first value is used as uniform infiltration.
 
 Format
@@ -47,10 +49,11 @@ To use infiltration event file, you should specify the file in **transportProper
 Restrictions
 ------------
 
-The event file can be used in:
+The **infiltrationEventFile** class can be used in:
 
 - `groundwater2DFoam <solvers_groundwater2DFoam>`__
 - `groundwaterTransport2DFoam <solvers_groundwaterTransport2DFoam>`__
+- `stationaryGroundwater2DFoam <solvers_stationaryGroundwater2DFoam>`_
 
 
 `Return to porousMultiphaseFoam main page <Home>`__

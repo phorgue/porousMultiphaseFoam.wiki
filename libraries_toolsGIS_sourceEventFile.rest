@@ -32,13 +32,13 @@ To use source event file, you should specify the file in **transportProperties**
 
 .. code::
 
-    eventFileSourceFlowRate "path/to/the/eventFile";
+    eventFileWaterSource "path/to/the/eventFile";
 
 if considering a *flow rate source* and 
 
 .. code::
 
-    eventFileSourceMassFlowRate "path/to/the/eventFile";
+    eventFileTracerSource "path/to/the/eventFile";
 
 if considering a "mass flow rate source*.
 
@@ -47,12 +47,18 @@ Restrictions
 
 The *source flow rate* event file can be used in:
 
-- `groundwater2DFoam <main_groundwater2DFoam>`__
+- `anisoImpesFoam <solvers_anisoImpesFoam>`__
+- `groundwaterFoam <solvers_groundwaterFoam>`__
+- `groundwaterTransportFoam <solvers_groundwaterTransportFoam>`__
+- `impesFoam <solvers_impesFoam>`__
+- `stationaryGroundwaterFoam <solvers_stationaryGroundwaterFoam>`__
 
 The *source mass flow rate* event file can be used in:
 
-- `porousScalarTransportFoam <main_porousScalarTransportFoam>`__
-- `porousScalar2DTransportFoam <main_porousScalar2DTransportFoam>`__
+- `groundwaterTransportFoam <solvers_groundwaterTransportFoam>`__
+- `groundwaterTransport2DFoam <solvers_groundwaterTransportFoam>`__
+- `porousScalarTransportFoam <solvers_porousScalarTransportFoam>`__
+- `porousScalarTransport2DFoam <solvers_porousScalarTransport2DFoam>`__
 
 
 `Return to porousMultiphaseFoam main page <Home>`__
