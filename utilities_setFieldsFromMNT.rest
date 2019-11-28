@@ -1,7 +1,10 @@
+setFieldsFromMNT utility
+========================
+
 Description
 -----------
 
-set the permeability field by performing bilinear interpolation using 
+Set the permeability field by performing bilinear interpolation using 
 MNT file which should be in the form :
 
 .. code::
@@ -15,7 +18,7 @@ MNT file which should be in the form :
     ...
     xn zm znm
 
-with x sorted in ascending order.
+with x sorted in ascending order. delta_x and delta_y should be constant.
 
 Usage
 -----

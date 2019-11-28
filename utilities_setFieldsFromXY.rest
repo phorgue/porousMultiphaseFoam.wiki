@@ -5,19 +5,16 @@ Description
 -----------
 
 Initialize a given field y performing linear interpolation using 
-values given as table **(x,y,value)**
+values given as table **x y value** (related to the class **XYfile**)
 
-The file should be a OpenFOAM **RectangularMatrix**, i.e. in the form : 
+The file should in the form : 
 
 .. code::
 
-    N 3
-    (
-    (x1 y1 value1)
-    (x2 y2 value2)
+    x1 y1 value1
+    x2 y2 value2
     ...
-    (xN yN valueN)
-    )
+    xN yN valueN
 
 with N the number of given points.
 
