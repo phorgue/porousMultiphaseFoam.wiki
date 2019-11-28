@@ -1,3 +1,6 @@
+setFieldsFromXY utility
+=======================
+
 Description
 -----------
 
@@ -42,5 +45,6 @@ Restrictions
 - The interpolated field should be a **volScalarField**. 
 
 - Only **x** and **y** values of the cell position are used for interpolation.
+
 
 `Return to porousMultiphaseFoam main page <Home>`__

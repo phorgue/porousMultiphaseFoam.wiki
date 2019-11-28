@@ -1,5 +1,5 @@
-Main page for stationaryGroundwaterFoam solver
-==============================================
+stationaryGroundwaterFoam solver
+================================
 
 Description
 -----------
@@ -19,7 +19,7 @@ Configuration files
 
   thetamin  thetamin [0 0 0 0 0 0 0] 0.102; // minimal saturation
   thetamax thetamax [0 0 0 0 0 0 0] 0.368; // maximal saturation
-	
+
   phase.theta
   {
       rho	rho [1 -3 0 0 0 0 0] 1e3; // density of the fluid
@@ -31,7 +31,7 @@ Configuration files
   capillarityModel	VanGenuchten;
 
   VanGenuchtenCoeffs // parameters of the Van Genuchten kr/pc model
-  {   
+  {
       m	0.5;
       alpha 3.35;
   }
@@ -83,3 +83,6 @@ Optional fields
 ---------------
 
 - **0/thetamin** and **0/thetamax** : spatialized minimal and maximal saturation (replaces thetamin and thetamax in **transportProperties**)
+
+
+`Return to porousMultiphaseFoam main page <Home>`__

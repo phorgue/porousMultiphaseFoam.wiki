@@ -1,3 +1,6 @@
+MNTfile class
+=============
+
 Description
 -----------
 
@@ -13,7 +16,7 @@ The class reads the file :
     x1 y1 z11
     x2 y1 z21
     ...
-    xn y1 zn1 
+    xn y1 zn1
     x1 y2 z12
     x2 y2 z22
     ...
@@ -31,13 +34,7 @@ In compatible solvers, the file name is specificied in **transportProperties** a
 
 .. code::
 
-  eventFile "path/to/the/MNTFile";
-
-or 
-
-.. code::
-
-  eventFile path/to/the/MNTFile;
+  fileMNT "path/to/the/MNTFile";
 
 
 Restrictions
@@ -45,6 +42,9 @@ Restrictions
 
 The MNT file can be used in:
 
-- `groundwaterFoam <main_groundwaterFoam>`__
+- `groundwater2DFoam <solvers_groundwater2DFoam>`__ (TODO)
+- `groundwaterTransport2DFoam <solvers_groundwaterTransport2DFoam>`__ (TODO)
+- `stationaryGroundwater2DFoam <solvers_stationaryGroundwater2DFoam>`__
 
-- `groundwater2DFoam <main_groundwater2DFoam>`__
+
+`Return to porousMultiphaseFoam main page <Home>`__

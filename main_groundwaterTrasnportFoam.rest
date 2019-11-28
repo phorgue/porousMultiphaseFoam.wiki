@@ -1,6 +1,0 @@
-Main page for groundwater2DFoam solver
-======================================
-
-TODO
-
-`Return to porousMultiphaseFoam main page <Home>`__

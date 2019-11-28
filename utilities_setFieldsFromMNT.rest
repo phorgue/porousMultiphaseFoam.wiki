@@ -38,6 +38,7 @@ Options
 Restrictions
 ------------
 
-- the interpolated field should be a **volScalarField** 
+- the interpolated field should be a **volScalarField**
+
 
 `Return to porousMultiphaseFoam main page <Home>`__

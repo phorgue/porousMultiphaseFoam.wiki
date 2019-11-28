@@ -1,5 +1,5 @@
-Main page for eventFlux BC
-==========================
+eventFlux BC
+============
 
 Description
 -----------
@@ -39,3 +39,6 @@ Comments
 --------
 
 The keyword **eventFlux** is recognized by the dispersion models of the toolbox (such as **alphaDispersion**) which set the dispersion coefficient **Deff** equal to zero along the boundary **eventFlux** to ensure that fixed fluxes are correctly injected.
+
+
+`Return to porousMultiphaseFoam main page <Home>`__

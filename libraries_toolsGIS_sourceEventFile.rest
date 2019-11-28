@@ -1,3 +1,6 @@
+sourceEventFile class
+=====================
+
 Description
 -----------
 
@@ -49,7 +52,10 @@ The *source flow rate* event file can be used in:
 The *source mass flow rate* event file can be used in:
 
 - `porousScalarTransportFoam <main_porousScalarTransportFoam>`__
-
 - `porousScalar2DTransportFoam <main_porousScalar2DTransportFoam>`__
+
+
+`Return to porousMultiphaseFoam main page <Home>`__
+
 
 

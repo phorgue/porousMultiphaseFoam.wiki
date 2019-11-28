@@ -1,3 +1,6 @@
+XYfile class
+============
+
 Description
 -----------
 
@@ -21,3 +24,6 @@ Usage
 -----
 
 The class is used in utility `setFieldsFromXY <utility_setFieldsFromXY>`__ for variable initialization based on a data file.
+
+
+`Return to porousMultiphaseFoam main page <Home>`__

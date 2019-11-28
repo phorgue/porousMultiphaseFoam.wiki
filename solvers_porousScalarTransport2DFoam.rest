@@ -1,11 +1,12 @@
-Main page for porousScalarTransportFoam solver
-==============================================
+porousScalarTransport2DFoam solver
+==================================
 
 Description
 -----------
 
-Solves the transport equation for a passive scalar in porous media with dispersion coefficient model
-The transport is implicitly solved based on pre-computed flux **phi** or velocity **U**
+Solves the transport equation of a passive scalar for free-surface flow in porous media with dispersion coefficient model.
+
+The transport is implicitly solved based on pre-computed flux **phi** or velocity **U** field and water depth **hwater**
 
 Configuration files
 -------------------
@@ -13,7 +14,7 @@ Configuration files
 **constant/transportProperties**
 
 .. code::
-	
+
   eps eps [0 0 0 0 0 0 0] 0.25; // porosity (can be volScalarField in constant/)
 
   Dm Dm [0 2 -1 0 0 0 0] 1e-9; // molecular diffusion
@@ -36,7 +37,7 @@ Configuration files
     alphaT alphaT [0 1 0 0 0 0 0] 0.002; // transverse dispersivity
   }
 
-  eventFileMassFlowRate injection.dat; // to specify event file for time-dependent source term
+  eventFileMassFlowRate injectionFile.dat;  // to specify event file for time-dependent source term
 
 Required fields
 ---------------
@@ -45,14 +46,14 @@ Required fields
 
 - **0/phia** : The pre-computed flux field where `a` can be changed  in `porousTransport` dictionary
 
+- **0/hwater** : The pre-computed water depth
+
 Optional fields
 ---------------
 
 - **0/Ua** : Used to compute **0/phiphase** if not present
 
-- **0/Sa** : Saturation field (S=1 if not present)
-
-- Other spatially defined parameters : **alphaL** , **alphaT** , **eps**.
+- Other spatially defined parameters : **alphaL** , **alphaT**
 
 Timestep managing
 -----------------

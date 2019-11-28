@@ -4,45 +4,45 @@ Welcome to the porousMultiphaseFoam wiki!
 Solvers
 =======
 
-- `anisoImpesFoam <main_anisoImpesFoam>`__ (TODO)
-- `groundwater2DFoam <main_groundwater2DFoam>`__ (TODO)
-- `groundwaterFoam <main_groundwaterFoam>`__ (TODO)
-- `groundwaterTransportFoam <main_groundwaterTransportFoam>`__ (TODO)
-- `impesFoam <main_impesFoam>`__ (TODO)
-- `porousScalarTransport2DFoam <main_porousScalarTransport2DFoam>`__
-- `porousScalarTransportFoam <main_porousScalarTransportFoam>`__
-- `stationaryGroundwater2DFoam <main_stationaryGroundwater2DFoam>`__
-- `stationaryGroundwaterFoam <main_stationaryGroundwaterFoam>`__
+- `anisoImpesFoam <solvers_anisoImpesFoam>`__ (TODO)
+- `groundwater2DFoam <solvers_groundwater2DFoam>`__ (TODO)
+- `groundwaterFoam <solvers_groundwaterFoam>`__ (TODO)
+- `groundwaterTransport2DFoam <solvers_groundwaterTransport2DFoam>`__ (TODO)
+- `groundwaterTransportFoam <solvers_groundwaterTransportFoam>`__ (TODO)
+- `impesFoam <solvers_impesFoam>`__ (TODO)
+- `porousScalarTransport2DFoam <solvers_porousScalarTransport2DFoam>`__
+- `porousScalarTransportFoam <solvers_porousScalarTransportFoam>`__
+- `stationaryGroundwater2DFoam <solvers_stationaryGroundwater2DFoam>`__
+- `stationaryGroundwaterFoam <solvers_stationaryGroundwaterFoam>`__
 
 Utilities
 =========
 
-- `darcyFoam <main_darcyFoam>`__ (TODO)
-- `setBoundaryHeadPressure <main_setBoundaryHeadPressure>`__ (TODO)
-- `setFieldsFromXY <utility_setFieldsFromXY>`__
+- `darcyFoam <utilities_darcyFoam>`__ (TODO)
+- `setBoundaryHeadPressure <utilities_setBoundaryHeadPressure>`__ (TODO)
+- `setFieldsFromXY <utilities_setFieldsFromXY>`__
 - `setFieldsFromMNT <utility_setFieldsFromMNT>`__
 
 Libraries
 =========
 
-- `porousBoundaryConditions <main_porousBoundaryConditions>`__ (TODO)
+- `porousBoundaryConditions <libraries_porousBoundaryConditions_main>`__ (TODO)
 
-  - `fixedFlux <main_fixedFlux>`__
+  - `darcyGradPressure <libraries_porousBoundaryConditions_darcyGradPressure>`__ (TODO)
+  - `darcyGradPressureAniso <libraries_porousBoundaryConditions_darcyGradPressureAniso>`__ (TODO)
+  - `eventFlux <libraries_porousBoundaryConditions_eventFlux>`__
+  - `eventInfiltration <libraries_porousBoundaryConditions_eventInfiltration>`__ (TODO)
+  - `fixedHeadPressure <libraries_porousBoundaryConditions_fixedHeadPressure>`__ (TODO)
+  - `fixedHeadPressureSTL <libraries_porousBoundaryConditions_fixedHeadPressureSTL>`__ (TODO)
 
-- `porousModels <main_porousModels>`__ (TODO)
+- `porousModels <libraries_porousModels_main>`__ (TODO)
 
 - toolsGIS
 
-  - `eventFile <main_eventFile>`__
-
-    - `outputEventFile <main_outputEventFile>`__
-
-    - `patchEventFile <main_patchEventFile>`__
- 
-    - `sourceEventFile <main_sourceEventFile>`__
-
-    - `uniformInfiltrationEventFile <main_uniformInfiltrationEventFile>`__
-
-  - `MNTFile <main_MNTFile>`__
-
-  - `XYFile <main_XYFile>`__
+  - `eventFile <libraries_toolsGIS_eventFile>`__
+        - `outputEventFile <libraries_toolsGIS_outputEventFile>`__
+        - `patchEventFile <libraries_toolsGIS_patchEventFile>`__
+        - `sourceEventFile <libraries_toolsGIS_sourceEventFile>`__
+        - `infiltrationEventFile <libraries_toolsGIS_infiltrationEventFile>`__
+  - `MNTFile <libraries_toolsGIS_MNTfile>`__
+  - `XYFile <libraries_toolsGIS_XYfile>`__
