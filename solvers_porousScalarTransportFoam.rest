@@ -5,12 +5,12 @@ Description
 -----------
 
 Solves the transport equation for a passive scalar in porous media with dispersion coefficient model
-The transport is implicitly solved based on pre-computed flux **phi** or velocity **U**
+The transport is implicitly solved and based on pre-computed flux **phi** or velocity **U** and optional water content **theta** or saturation **S**
 
 Configuration files
 -------------------
 
-**constant/transportProperties**
+**constant/transportProperties :**
 
 .. code::
 
@@ -36,7 +36,20 @@ Configuration files
     alphaT alphaT [0 1 0 0 0 0 0] 0.002; // transverse dispersivity
   }
 
-  eventFileMassFlowRate injection.dat; // to specify event file for time-dependent source term
+  eventFileTracerSource injection.dat; // to specify event file for time-dependent source term
+
+**system/controlDict :**
+
+.. code::
+
+    adjustTimeStep yes;
+
+    truncationError 0.001; // Allowed time-scheme truncation error used to manage time-step
+
+    CSVoutput       true; // active the CmassBalance.csv output
+
+    eventTimeTracking true; // to force the solver to compute solutions at each event time (patch/source/output)
+
 
 Required fields
 ---------------
@@ -52,21 +65,21 @@ Optional fields
 
 - **0/Sa** : Saturation field (S=1 if not present)
 
+- **0/theta** : Water content (overwrites Saturation if both are present)
+
 - Other spatially defined parameters : **alphaL** , **alphaT** , **eps**.
 
 Timestep managing
 -----------------
 
-The computation of timestep for next iteration is directly computed using last time variation dC/dt.
-The time step formula is
+The computation of timestep for next iteration is directly computed using truncation error related to the time scheme defined (**Euler**, **backward**, **CrankNicolson**). The time step formula for **backward** time-scheme is for example :
 
 .. code::
 
-  deltaT = max(dCmax*gMax(C),dCresidual) / max(dC/dt)
+  deltaT = Foam::pow(3 x truncationError x Cmax[speciesi]/dC3dT3max[speciesi],1./3.)
 
-where maximal relative **dCmax** and absolute residual **dCresidual** variations are user-defined coefficient for time-stepping control, **gMax(C)** the maximal value of the field **C** and **max(dC/dt)** the maximal derivative on the last time step. 
+where **dC3dT3maxmaximal** is the maximal value of the thid time derivative and **Cmax** the value of C in this cell.
 
-The timestep is generally computed based on a maximal relative variation between two times determined by the user (**dCmax**) except if maximal concentration becomes two small (**gMax(C)*dCmax < dCresidual**) which implies that time step is computed using the maximal absolute variation defined by user **dCmax**. This is necessary to avoid very small timestep when concentration has been washed out for example.
 
 
 `Return to porousMultiphaseFoam main page <Home>`__
