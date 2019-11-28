@@ -7,6 +7,11 @@ Stationary solver for free-surface flow in porous media
 
 Solver uses the OpenFOAM "SIMPLE" structure
 
+Three forcing potential modes are available:
+    - fixedValue : read the list of fixed potential positions and values in *fixedPotentialList*
+    - fixedMNT : read the list of the positions of fixed potential in *fixedPotentialList* but values are computed with a bilinear-interpolation using a MNT file specified with the keyword *fileMNT*
+    - seepage: read a MNTfile specified with the keyword and applied a seepage condition on each cells (if potential > MNT and cell flux < 0 : solver set potential=MNT at this cell and compute outflow)
+
 Configuration files
 -------------------
 
@@ -14,21 +19,22 @@ Configuration files
 
 .. code::
 
-  eps eps [0 0 0 0 0 0 0] 0.27; // porosity (can be volScalarField in constant/)
+    eps eps [0 0 0 0 0 0 0] 0.27; // porosity (can be volScalarField in constant/)
 
-  infiltration infiltration [0 1 -1 0 0 0 0] 0.27; // infiltration velocity (can be volScalarField in 0/)
+    rho rho [1 -3 0 0 0 0 0] 1000;
+    mu mu [1 -1 -1 0 0 0 0] 1e-03;
 
-  nu nu [0 2 -1 0 0 0 0] 1.0e-06; // fluid kinematic viscosity
+    infiltration infiltration [0 1 -1 0 0 0 0] 0.27; // constant uniform infiltration velocity
 
-  fileMNT mnt.xyz; // mnt file read by solver (optional, used if forcingPotential=fixedMNT)
+    forcingPotential fixedValue; // forcing potential mode (fixedValue or fixedMNT or seepage)
 
-  forcingPotential fixed; // forcing potential mode (fixedValue or fixedMNT)
+    fileMNT mnt.xyz; // mnt file read by solver (optional, used if forcingPotential=fixedMNT or forcingPotential=seepage)
 
-  fixedPotentialList // list of the fixed potential positions (and values if forcingPotential=fixedValue) 
-  (
-      ( (584256.50 2413589.00 1) 145.2)
-      ( (584556.50 2413889.00 1) 149.3)
-  );
+    fixedPotentialList // list of the fixed potential positions (and values if forcingPotential=fixedValue) 
+    (
+        ( (584256.50 2413589.00 1) 145.2)
+        ( (584556.50 2413889.00 1) 149.3)
+    );
 
 **system/fvSolution**
 
@@ -63,7 +69,7 @@ Configuration files
           potential          0.5; // relaxation factor for updating solution
       }
   }
-  
+
 
 Required fields
 ---------------
@@ -72,7 +78,7 @@ Required fields
 
 - **0/U** : The velocity field
 
-- **constant/K** : permeability field 
+- **constant/K** : permeability field
 
 - **constant/z0** : height of the impermeable layer
 
@@ -83,8 +89,8 @@ Optional fields
 
 - **0/infiltration** : infiltration velocity field (replace infiltration in in transport properties)
 
-Computed fields
----------------
+Output computed fields
+----------------------
 
 - **0/hwater** : water height in the watershed
 

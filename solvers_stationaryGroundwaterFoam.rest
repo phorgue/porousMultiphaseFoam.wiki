@@ -8,12 +8,12 @@ Stationary solver for groundwater flow in porous media (Richards' equation)
 
 Solver uses the OpenFOAM "SIMPLE" structure.
 
-Permeability is isotropic.
+Permeability is isotropic (**volScalarField**)
 
 Configuration files
 -------------------
 
-**constant/transportProperties**
+**constant/transportProperties :**
 
 .. code::
 
@@ -36,7 +36,7 @@ Configuration files
       alpha 3.35;
   }
 
-**system/fvSolution**
+**system/fvSolution :**
 
 .. code::
 
@@ -63,7 +63,7 @@ Configuration files
   {
       fields
       {
-          h          0.1; // relaxation factor for solving updating solution
+          h          0.1; // relaxation factor for updating solution
       }
   }
 
@@ -71,13 +71,13 @@ Configuration files
 Required fields
 ---------------
 
-- **0/h** : The potential field
+- **0/h :** The potential field
 
-- **0/Utheta** : The velocity field
+- **0/Utheta :** The velocity field
 
-- **constant/g** : gravity field 
+- **constant/g :** gravity field 
 
-- **constant/K** : permeability field 
+- **constant/K :** permeability field 
 
 Optional fields
 ---------------
