@@ -49,7 +49,7 @@ Libraries
         Pressure **fixedGradient** BC to impose Darcy velocity when permeability field K is a **volTensorField**
   - `eventFlux <libraries_porousBoundaryConditions_eventFlux>`__
         Specie/concentration **fixedValue** BC to impose constant and/or variable flux (use **eventFile** class)
-  - `eventInfiltration <libraries_porousBoundaryConditions_eventInfiltration>`__ (TODO)
+  - `eventInfiltration <libraries_porousBoundaryConditions_eventInfiltration>`__
         Velocity **fixedValue** BC to impose variable infiltration (use **eventFile** class)
   - `fixedHeadPressure <libraries_porousBoundaryConditions_fixedHeadPressure>`__ (TODO)
         Head pressure **fixedValue** BC to impose constant potential for 3D groundwater solvers

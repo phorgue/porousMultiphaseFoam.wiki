@@ -7,9 +7,9 @@ This boundary condition provides a fixed value condition for a given variable **
 
     **C = (constantValue+eventValue) / totalFluxBC**
 
-where **constantValue** is a constant and **eventValue** a time-dependent fixed flux.
+where **constantValue** is a constant and **eventValue** a time-dependent fixed flux (linear interpolation between the two closest dates).
 
-As for all source term of the toolbox, negative values indicates that flow is going inside the domain.
+As for all source terms of the toolbox, negative values indicates that flow is going inside the domain.
 
 Usage
 -----
@@ -18,8 +18,8 @@ Usage
 
     <patchName>
     {
-        type            fixedFlux;
-        constantValue   50;
+        type            eventFlux;
+        constantValue   -50;
         eventFile       "/path/to/event/file.dat";
         phiName         phi; // optional (phi by default)
         value           uniform 0; // optional initial value (necessary for paraview display)
@@ -27,18 +27,20 @@ Usage
 
 The event values are given in the event file **eventFile**.
 
-The file name can be specified in **transportProperties** as 
-
-.. code::
-
-    eventFilePatch "path/to/the/eventFile";
-
-to force the solver to explictly compute solution at event times.
-
 Comments
 --------
 
 The keyword **eventFlux** is recognized by the dispersion models of the toolbox (such as **alphaDispersion**) which set the dispersion coefficient **Deff** equal to zero along the boundary **eventFlux** to ensure that fixed fluxes are correctly injected.
+
+Restrictions
+------------
+
+The **eventFlux** BC can be used with:
+
+- `groundwaterTransport2DFoam <solvers_groundwaterTransport2DFoam>`__
+- `groundwaterTransportFoam <main_groundwaterTransportFoam>`__
+- `porousScalarTransport2DFoam <main_porousScalarTransport2DFoam>`__
+- `porousScalarTransportFoam <main_porousScalarTransportFoam>`__
 
 
 `Return to porousMultiphaseFoam main page <Home>`__
