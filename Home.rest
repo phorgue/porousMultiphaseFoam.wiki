@@ -12,7 +12,7 @@ Solvers
         One-phase flow solver based on Richards equation
 - `groundwaterTransport2DFoam <solvers_groundwaterTransport2DFoam>`__ (TODO)
         **groundwater2DFoam** with multi-species transport
-- `groundwaterTransportFoam <solvers_groundwaterTransportFoam>`__ (TODO)
+- `groundwaterTransportFoam <solvers_groundwaterTransportFoam>`__
         **groundwaterFoam** with multi-species transport
 - `impesFoam <solvers_impesFoam>`__ (TODO)
         Two-phase flow solver based on IMPES algorithm (permeability field is a **volScalarField**)
