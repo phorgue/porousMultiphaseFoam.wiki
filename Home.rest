@@ -5,44 +5,75 @@ Solvers
 =======
 
 - `anisoImpesFoam <solvers_anisoImpesFoam>`__ (TODO)
+        Two-phase flow solver based on IMPES algorithm (permeability field is a **volTensorField**)
 - `groundwater2DFoam <solvers_groundwater2DFoam>`__ (TODO)
+        2D modeling of groundwater (Shallow water flow applied to porous medium, only consider the saturated part)
 - `groundwaterFoam <solvers_groundwaterFoam>`__ (TODO)
+        One-phase flow solver based on Richards equation
 - `groundwaterTransport2DFoam <solvers_groundwaterTransport2DFoam>`__ (TODO)
+        **groundwater2DFoam** with multi-species transport
 - `groundwaterTransportFoam <solvers_groundwaterTransportFoam>`__ (TODO)
+        **groundwaterFoam** with multi-species transport
 - `impesFoam <solvers_impesFoam>`__ (TODO)
+        Two-phase flow solver based on IMPES algorithm (permeability field is a **volScalarField**)
 - `porousScalarTransport2DFoam <solvers_porousScalarTransport2DFoam>`__
+        Multi-species transport on pre-computed 2D velocity/water height fields (typically **stationaryGroundwater2DFoam**)
 - `porousScalarTransportFoam <solvers_porousScalarTransportFoam>`__
+        Multi-species transport on pre-computed velocity/saturation fields (typically **stationaryGroundwaterFoam**)
 - `stationaryGroundwater2DFoam <solvers_stationaryGroundwater2DFoam>`__
+        Stationary 2D modeling of groundwater (Shallow water flow applied to porous medium)
 - `stationaryGroundwaterFoam <solvers_stationaryGroundwaterFoam>`__
+        Stationary one-phase flow solver based on Richards equation
 
 Utilities
 =========
 
 - `darcyFoam <utilities_darcyFoam>`__ (TODO)
+        Stationary computation of one-phase Darcy's flow (pressure/velocity)
 - `setBoundaryHeadPressure <utilities_setBoundaryHeadPressure>`__ (TODO)
+        Initialise BC values for head-pressure (3D solvers) or potential (2D solvers) based on constant or STL file.
 - `setFieldsFromXY <utilities_setFieldsFromXY>`__
+        Internal field initializer using **XYfile** (linear interpolation using random points)
 - `setFieldsFromMNT <utility_setFieldsFromMNT>`__
+        Internal field initializer using **MNTfile** (bi-linear interpolation using ordered grid)
 
 Libraries
 =========
 
-- `porousBoundaryConditions <libraries_porousBoundaryConditions_main>`__ (TODO)
+*porousBoundaryConditions*
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
   - `darcyGradPressure <libraries_porousBoundaryConditions_darcyGradPressure>`__ (TODO)
+        Pressure **fixedGradient** BC to impose Darcy velocity
   - `darcyGradPressureAniso <libraries_porousBoundaryConditions_darcyGradPressureAniso>`__ (TODO)
+        Pressure **fixedGradient** BC to impose Darcy velocity when permeability field K is a **volTensorField**
   - `eventFlux <libraries_porousBoundaryConditions_eventFlux>`__
+        Specie/concentration **fixedValue** BC to impose constant and/or variable flux (use **eventFile** class)
   - `eventInfiltration <libraries_porousBoundaryConditions_eventInfiltration>`__ (TODO)
+        Velocity **fixedValue** BC to impose variable infiltration (use **eventFile** class)
   - `fixedHeadPressure <libraries_porousBoundaryConditions_fixedHeadPressure>`__ (TODO)
+        Head pressure **fixedValue** BC to impose constant potential for 3D groundwater solvers
   - `fixedHeadPressureSTL <libraries_porousBoundaryConditions_fixedHeadPressureSTL>`__ (TODO)
+        Head pressure **fixedValue** BC to impose STL-based potential for 3D groundwater solvers
 
-- `porousModels <libraries_porousModels_main>`__ (TODO)
 
-- toolsGIS
+*porousModels*
+~~~~~~~~~~~~~~
+
+
+*toolsGIS*
+~~~~~~~~~~
 
   - `eventFile <libraries_toolsGIS_eventFile>`__
         - `outputEventFile <libraries_toolsGIS_outputEventFile>`__
+            Defines writing times (replace usual **controlDict** options of OpenFOAM)
         - `patchEventFile <libraries_toolsGIS_patchEventFile>`__
+            Defines time-varying mass flow-rate or infiltration velocity to patches.
         - `sourceEventFile <libraries_toolsGIS_sourceEventFile>`__
+            Defines time-varying (mass) flow-rate source term at specific position (X,Y,Z)
         - `infiltrationEventFile <libraries_toolsGIS_infiltrationEventFile>`__
+            Defines time-varying infiltration velocity (uniform or distributed) for 2D solvers
   - `MNTFile <libraries_toolsGIS_MNTfile>`__
+     MNT file handler/reader with bilinear interpolation function
   - `XYFile <libraries_toolsGIS_XYfile>`__
+     XY file handler/reader with linear interpolation (using three closest points).
