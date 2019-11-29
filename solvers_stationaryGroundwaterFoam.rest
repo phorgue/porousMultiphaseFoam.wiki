@@ -82,7 +82,7 @@ Required fields
 Optional fields
 ---------------
 
-- **0/thetamin** and **0/thetamax** : spatialized minimal and maximal saturation (replaces thetamin and thetamax in **transportProperties**)
+- **0/thetamin** and **0/thetamax :** spatialized minimal and maximal saturation (replaces thetamin and thetamax in **transportProperties**)
 
 
 `Return to porousMultiphaseFoam main page <Home>`__

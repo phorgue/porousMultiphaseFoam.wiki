@@ -74,25 +74,25 @@ Configuration files
 Required fields
 ---------------
 
-- **0/potential** : The potential field
+- **0/potential :** The potential field
 
-- **0/U** : The velocity field
+- **0/U :** The velocity field
 
-- **constant/K** : permeability field
+- **constant/K :** permeability field
 
-- **constant/z0** : height of the impermeable layer
+- **constant/z0 :** height of the impermeable layer
 
 Optional fields
 ---------------
 
-- **0/eps** : porosity field (replace eps in transport properties)
+- **0/eps :** porosity field (replace eps in transport properties)
 
-- **0/infiltration** : infiltration velocity field (replace infiltration in transport properties)
+- **0/infiltration :** infiltration velocity field (replace infiltration in transport properties)
 
 Output computed fields
 ----------------------
 
-- **0/hwater** : water height in the watershed
+- **0/hwater :** water height in the watershed
 
 
 `Return to porousMultiphaseFoam main page <Home>`__

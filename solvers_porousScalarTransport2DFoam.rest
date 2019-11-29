@@ -64,7 +64,7 @@ Required fields
 Optional fields
 ---------------
 
-- **0/Ua** : Used to compute **0/phia** if not present
+- **0/Ua :** Used to compute **0/phia** if not present
 
 - Other spatially defined parameters : **alphaL** , **alphaT**, **eps**
 

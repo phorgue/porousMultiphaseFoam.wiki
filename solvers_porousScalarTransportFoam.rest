@@ -54,18 +54,18 @@ Configuration files
 Required fields
 ---------------
 
-- **0/C** : The concentration field
+- **0/C :** The concentration field
 
-- **0/phia** : The pre-computed flux field where `a` can be changed  in `porousTransport` dictionary
+- **0/phia :** The pre-computed flux field where `a` can be changed  in `porousTransport` dictionary
 
 Optional fields
 ---------------
 
-- **0/Ua** : Used to compute **0/phiphase** if not present
+- **0/Ua :** Used to compute **0/phiphase** if not present
 
-- **0/Sa** : Saturation field (S=1 if not present)
+- **0/Sa :** Saturation field (S=1 if not present)
 
-- **0/theta** : Water content (overwrites Saturation if both are present)
+- **0/theta :** Water content (overwrites Saturation if both are present)
 
 - Other spatially defined parameters : **alphaL** , **alphaT** , **eps**.
 

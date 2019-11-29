@@ -85,7 +85,7 @@ Optional fields
 ---------------
 
 - Other spatially defined parameters : **alphaL** , **alphaT** , **eps**.
-- **0/infiltration** : infiltration velocity field (replace infiltration in transport properties)
+- **0/infiltration :** infiltration velocity field (replace infiltration in transport properties)
 
 Timestep managing
 -----------------
