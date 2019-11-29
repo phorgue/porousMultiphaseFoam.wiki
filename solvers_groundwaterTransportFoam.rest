@@ -7,7 +7,7 @@ Description
 This solver is a merge between `groundwaterFoam <solvers_groundwaterFoam>`__ and `porousScalarTransportFoam <solvers_porousScalarTransportFoam>`__. At each time iteration, it solves
 
     - the Richards' equation for the water flow
-    - passive scalar transport equation for the species.
+    - passive scalar transport equation for the species
 
 Configuration files
 -------------------

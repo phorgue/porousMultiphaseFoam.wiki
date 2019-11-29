@@ -10,7 +10,7 @@ Solvers
         2D modeling of groundwater (Shallow water flow applied to porous medium, only consider the saturated part)
 - `groundwaterFoam <solvers_groundwaterFoam>`__
         One-phase flow solver based on Richards equation
-- `groundwaterTransport2DFoam <solvers_groundwaterTransport2DFoam>`__ (TODO)
+- `groundwaterTransport2DFoam <solvers_groundwaterTransport2DFoam>`__
         **groundwater2DFoam** with multi-species transport
 - `groundwaterTransportFoam <solvers_groundwaterTransportFoam>`__
         **groundwaterFoam** with multi-species transport

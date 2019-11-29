@@ -1,6 +1,98 @@
 groundwaterTransport2DFoam solver
 =================================
 
-TODO
+
+Description
+-----------
+
+This solver is a merge between `groundwater2DFoam <solvers_groundwater2DFoam>`__ and `porousScalarTransport2DFoam <solvers_porousScalarTransport2DFoam>`__. At each time iteration, it solves
+
+    - the free-surface flow equation in porous media
+    - passive scalar transport equation for the species
+
+Configuration files
+-------------------
+
+**constant/transportProperties :**
+
+.. code::
+
+    eps eps [0 0 0 0 0 0 0] 0.27; // porosity (can be volScalarField in constant/)
+
+    rho rho [1 -3 0 0 0 0 0] 1000;
+    mu mu [1 -1 -1 0 0 0 0] 1e-03;
+
+    infiltration infiltration [0 1 -1 0 0 0 0] 0.27; // constant uniform infiltration velocity
+
+    eventFileInfiltration "infiltrationOverTime.dat"; // to specify time-varying infiltration (uniform or non-uniform)
+
+    forcingPotential fixedValue; // forcing potential mode (fixedValue or fixedMNT or seepage)
+
+    fileMNT mnt.xyz; // mnt file read by solver (optional, used if forcingPotential=fixedMNT or forcingPotential=seepage)
+
+    fixedPotentialList // list of the fixed potential positions (and values if forcingPotential=fixedValue)
+    (
+        ( (584256.50 2413589.00 1) 145.2)
+        ( (584556.50 2413889.00 1) 149.3)
+    );
+
+    Dm Dm [0 2 -1 0 0 0 0] 1e-9; // molecular diffusion
+
+    porousTransport // specific dictionary for transport
+    {
+        phaseName a; // to specify the flux field (phia here) or velocity field (Ua)
+        Kd Kd [-1 3 0 0 0 0 0] 1e-3;
+        rs rs [1 -3 0 0 0 0 0] 1000;
+        epsTotal epsTotal [0 0 0 0 0 0 0] 0.30;
+        lambda lambda [0 0 -1 0 0 0 0 ] 0;// decay of the C scalar
+    }
+
+    dispersionModel alphaDispersion; // dispersion model
+
+    alphaDispersionCoeffs
+    {
+        tau tau [0 0 0 0 0 0 0] 2; // tortuosity
+        alphaL alphaL [0 1 0 0 0 0 0] 0.01; // longitudinal dispersivity
+        alphaT alphaT [0 1 0 0 0 0 0] 0.002; // transverse dispersivity
+    }
+
+    eventFileTracerSource injection.dat; // to specify event file for time-dependent source term
+
+**system/controlDict :**
+
+.. code::
+
+    adjustTimeStep yes;
+
+    //- for Scalar transport time step control
+    truncationError 0.001; // Allowed time-scheme truncation error used to manage time-step
+
+    CSVoutput       true; // active the CmassBalance.csv output
+
+    eventTimeTracking true; // to force the solver to compute solutions at each event time (patch/source/output)
+
+
+Required fields
+---------------
+
+- **0/potential :** The potential field
+- **0/U :** The velocity field
+- **0/C :** The concentration field
+- **constant/z0 :** height of the impermeable layer
+- **constant/K :** permeability field
+
+Optional fields
+---------------
+
+- Other spatially defined parameters : **alphaL** , **alphaT** , **eps**.
+- **0/infiltration** : infiltration velocity field (replace infiltration in transport properties)
+
+Timestep managing
+-----------------
+
+The timestep is managed as for the two original solvers, taking the minimal deltaT required by water transport and scalar transport.
+
+See `groundwater2DFoam <solvers_groundwater2DFoam>`__ and `porousScalarTransport2DFoam <solvers_porousScalarTransport2DFoam>`__ for more information.
+
 
 `Return to porousMultiphaseFoam main page <Home>`__
