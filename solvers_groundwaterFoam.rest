@@ -86,11 +86,8 @@ Required fields
 ---------------
 
 - **0/h :** The potential field
-
 - **0/Utheta :** The velocity field
-
 - **constant/g :** gravity field 
-
 - **constant/K :** permeability field 
 
 Optional fields

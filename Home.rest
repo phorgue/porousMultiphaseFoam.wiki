@@ -6,7 +6,7 @@ Solvers
 
 - `anisoImpesFoam <solvers_anisoImpesFoam>`__ (TODO)
         Two-phase flow solver based on IMPES algorithm (permeability field is a **volTensorField**)
-- `groundwater2DFoam <solvers_groundwater2DFoam>`__ (TODO)
+- `groundwater2DFoam <solvers_groundwater2DFoam>`__
         2D modeling of groundwater (Shallow water flow applied to porous medium, only consider the saturated part)
 - `groundwaterFoam <solvers_groundwaterFoam>`__
         One-phase flow solver based on Richards equation

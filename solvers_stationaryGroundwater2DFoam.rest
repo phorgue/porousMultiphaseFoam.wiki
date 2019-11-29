@@ -85,9 +85,9 @@ Required fields
 Optional fields
 ---------------
 
-- **0/eps** : porosity field (replace eps in in transport properties)
+- **0/eps** : porosity field (replace eps in transport properties)
 
-- **0/infiltration** : infiltration velocity field (replace infiltration in in transport properties)
+- **0/infiltration** : infiltration velocity field (replace infiltration in transport properties)
 
 Output computed fields
 ----------------------
