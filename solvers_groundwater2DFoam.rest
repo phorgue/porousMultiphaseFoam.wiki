@@ -8,8 +8,8 @@ Transient solver for free-surface flow in porous media
 
 Three forcing potential modes are available:
     - fixedValue : read the list of fixed potential positions and values in *fixedPotentialList*
-    - fixedMNT : read the list of the positions of fixed potential in *fixedPotentialList* but values are computed with a bilinear-interpolation using a MNT file specified with the keyword *fileMNT*
-    - seepage: read a MNTfile specified with the keyword and applied a seepage condition on each cells (if potential > MNT and cell flux < 0 : solver set potential=MNT at this cell and compute outflow)
+    - fixedMNT : read the list of the positions of fixed potential in *fixedPotentialList* but values are computed with a bilinear-interpolation using the volScalarField **constant/potentialMNT**
+    - seepage: the volScalarField **constant/potentialMNT** is used to apply a seepage condition on each cells (if potential > potentialMNT and cell flux < 0 : solver set potential=potentialMNT at this cell and compute outflow)
 
 Configuration files
 -------------------
@@ -29,7 +29,7 @@ Configuration files
 
     forcingPotential fixedValue; // forcing potential mode (fixedValue or fixedMNT or seepage)
 
-    fileMNT mnt.xyz; // mnt file read by solver (optional, used if forcingPotential=fixedMNT or forcingPotential=seepage)
+    fileMNT mnt.xyz; //(optional) mnt file read by solver to construct constant/potentialMNT if not present
 
     fixedPotentialList // list of the fixed potential positions (and values if forcingPotential=fixedValue)
     (
@@ -82,6 +82,8 @@ Optional fields
 - **0/eps :** porosity field (replace eps in transport properties)
 
 - **0/infiltration :** infiltration velocity field (replace infiltration in transport properties)
+
+- **constant/potentialMNT :** field used by forcing potential modes *fixedMNT* or *seepage*
 
 Output computed fields
 ----------------------
