@@ -90,7 +90,7 @@ Optional fields
 
 - **0/infiltration :** infiltration velocity field (replace infiltration in transport properties)
 
-- **constant/potentialDEM :** field used by forcing potential modes *fixedDEM* or *seepage*
+- **constant/potentialDEM :** field used by forcing potential modes: *fixedPotential* and *seepage*
 
 Output computed fields
 ----------------------
