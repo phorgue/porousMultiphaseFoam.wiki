@@ -5,7 +5,9 @@ groundwaterTransport2DFoam solver
 Description
 -----------
 
-This solver is a merge between `groundwater2DFoam <solvers_groundwater2DFoam>`__ and `porousScalarTransport2DFoam <solvers_porousScalarTransport2DFoam>`__. At each time iteration, it solves
+This solver is a merge between `groundwater2DFoam <solvers_groundwater2DFoam>`__ and `porousScalarTransport2DFoam <solvers_porousScalarTransport2DFoam>`__ (see dedicated wiki pages for details).
+
+At each time iteration, it solves
 
     - the free-surface flow equation in porous media
     - passive scalar transport equation for the species
@@ -17,24 +19,26 @@ Configuration files
 
 .. code::
 
+    // fluid and medium properties
     eps eps [0 0 0 0 0 0 0] 0.27; // porosity (can be volScalarField in constant/)
+    rho rho [1 -3 0 0 0 0 0] 1000; // density
+    mu mu [1 -1 -1 0 0 0 0] 1e-03; // viscosity
 
-    rho rho [1 -3 0 0 0 0 0] 1000;
-    mu mu [1 -1 -1 0 0 0 0] 1e-03;
-
-    infiltration infiltration [0 1 -1 0 0 0 0] 0.27; // constant uniform infiltration velocity
+    infiltration infiltration [0 1 -1 0 0 0 0] -5e-9; // constant uniform infiltration velocity
 
     eventFileInfiltration "infiltrationOverTime.dat"; // to specify time-varying infiltration (uniform or non-uniform)
 
-    forcingPotential fixedValue; // forcing potential mode (fixedValue or fixedMNT or seepage)
+    seepage yes; // Seepage activation (requires constant/potentialDEM field)
 
-    fileMNT mnt.xyz; // mnt file read by solver (optional, used if forcingPotential=fixedMNT or forcingPotential=seepage)
+    fileDEM dem.xyz; //(optional) mnt file read by solver to construct constant/potentialDEM if not present
 
-    fixedPotentialList // list of the fixed potential positions (and values if forcingPotential=fixedValue)
+    fixedPotentialList // list of the fixed potential positions (and user-defined potential values)
     (
         ( (584256.50 2413589.00 1) 145.2)
         ( (584556.50 2413889.00 1) 149.3)
     );
+
+    useDEMtoFixPotential yes; // (use potentialDEM values to impose potential (instead of user-defined potential values)
 
     Dm Dm [0 2 -1 0 0 0 0] 1e-9; // molecular diffusion
 
@@ -65,7 +69,9 @@ Configuration files
     adjustTimeStep yes;
 
     //- for Scalar transport time step control
-    truncationError 0.001; // Allowed time-scheme truncation error used to manage time-step
+    truncationError 0.001; // global truncation error used to manage time-step
+    truncationError_potential 0.001; // (optional) potential only truncation error used to manage time-step
+    truncationError_C 0.001; // (optional) tracer only truncation error used to manage time-step
 
     CSVoutput       true; // active the CmassBalance.csv output
 
@@ -90,7 +96,7 @@ Optional fields
 Timestep managing
 -----------------
 
-The timestep is managed as for the two original solvers, taking the minimal deltaT required by water transport and scalar transport.
+The timestep is managed as for the two original solvers, taking the minimal deltaT required by water transport and scalar transport (with eventually different truncation error parameters for **C** and **potential**).
 
 See `groundwater2DFoam <solvers_groundwater2DFoam>`__ and `porousScalarTransport2DFoam <solvers_porousScalarTransport2DFoam>`__ for more information.
 
