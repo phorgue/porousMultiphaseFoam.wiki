@@ -4,7 +4,9 @@ groundwaterTransportFoam solver
 Description
 -----------
 
-This solver is a merge between `groundwaterFoam <solvers_groundwaterFoam>`__ and `porousScalarTransportFoam <solvers_porousScalarTransportFoam>`__. At each time iteration, it solves
+This solver is a merge between `groundwaterFoam <solvers_groundwaterFoam>`__ and `porousScalarTransportFoam <solvers_porousScalarTransportFoam>`__ (see dedicated wiki pages for details)
+
+At each time iteration, it solves
 
     - the Richards' equation for the water flow
     - passive scalar transport equation for the species
@@ -43,7 +45,7 @@ Configuration files
 
     porousTransport // specific dictionary for transport
     {
-        phaseName a; // to specify the flux field (phia here) or velocity field (Ua)
+        phaseName a; // to specify the flux field (phia here) and velocity field (Ua)
         Kd Kd [-1 3 0 0 0 0 0] 1e-3;
         rs rs [1 -3 0 0 0 0 0] 1000;
         epsTotal epsTotal [0 0 0 0 0 0 0] 0.30;
@@ -59,7 +61,8 @@ Configuration files
         alphaT alphaT [0 1 0 0 0 0 0] 0.002; // transverse dispersivity
     }
 
-    eventFileTracerSource injection.dat; // to specify event file for time-dependent source term
+    eventFileTracerSource injection.dat; // to specify event file for tracer source term
+    eventFileWaterSource water_injection.dat; // to specify event file for water source term
 
 **system/controlDict :**
 
@@ -69,21 +72,17 @@ Configuration files
 
     timeStepControl Picard; // Picard or dthetamax
 
-    //-for Picard time step control
-    dTFactIncrease  1.2; // timestep factor if Picard has converged in less than minIter iterations during nIterStability iterations
-    dTFactDecrease  0.8; // timestep factor if Picars has not converged
-    nIterStability  5;
-    minIter         3;
-
     //- for h variation time step control
     dthetamax           0.005; // theta variation instruction for computing the time step
 
-    //- for Scalar transport time step control
-    truncationError 0.001; // Allowed time-scheme truncation error used to manage time-step
+    //- for time step control
+    truncationError 0.001; // global truncation error used to manage time-step
+    truncationError_C 0.001; // (optional) tracer only truncation error
+    truncationError_h 0.001; // (optional) potential only truncation error
 
-    CSVoutput       true; // active the CmassBalance.csv output
+    CSVoutput       true; // active the waterMassBalance.csv and CmassBalance.csv outputs
 
-    eventTimeTracking true; // to force the solver to compute solutions at each event time (patch/source/output)
+    eventTimeTracking false; // to force the solver to compute solutions at each event time (patch/source/output)
 
 
 Required fields
@@ -104,7 +103,7 @@ Optional fields
 Timestep managing
 -----------------
 
-The timestep is managed as for the two original solvers, taking the minimal deltaT required by water transport and scalar transport.
+The timestep is managed as for the two original solvers, taking the minimal deltaT required by water transport and scalar transport (with eventually different truncation error parameters for **C** and **h**)
 
 See `groundwaterFoam <solvers_groundwaterFoam>`__ and `porousScalarTransportFoam <solvers_porousScalarTransportFoam>`__ for more information.
 
