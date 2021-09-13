@@ -21,9 +21,9 @@ Solvers
 - `porousScalarTransportFoam <solvers_porousScalarTransportFoam>`__
         Multi-species transport on pre-computed velocity/saturation fields (typically **stationaryGroundwaterFoam**)
 - `steadyGroundwater2DFoam <solvers_steadyGroundwater2DFoam>`__
-        Stationary 2D modeling of groundwater (Shallow water flow applied to porous medium)
-- `stationaryGroundwaterFoam <solvers_stationaryGroundwaterFoam>`__
-        Stationary one-phase flow solver based on Richards equation
+        Steady 2D modeling of groundwater (Shallow water flow applied to porous medium)
+- `steadyGroundwaterFoam <solvers_steadyGroundwaterFoam>`__
+        Steady one-phase flow solver based on Richards equation
 
 Utilities
 =========

@@ -1,14 +1,14 @@
-stationaryGroundwaterFoam solver
+steadyGroundwaterFoam solver
 ================================
 
 Description
 -----------
 
-Stationary solver for groundwater flow in porous media (Richards' equation)
+Steady-state solver for groundwater flow in porous media (Richards' equation with isotropic permeability **volScalarField**))
 
 Solver uses the OpenFOAM "SIMPLE" structure.
 
-Permeability is isotropic (**volScalarField**)
+The non-linearities of relative permeability and capillary pressure are handled at each iteration using the Picard's method (with relaxation factor on **h** to ensure convergence)
 
 Configuration files
 -------------------
@@ -75,14 +75,15 @@ Required fields
 
 - **0/Utheta :** The velocity field
 
-- **constant/g :** gravity field 
+- **constant/g :** gravity field
 
-- **constant/K :** permeability field 
+- **constant/K :** permeability field
 
 Optional fields
 ---------------
 
 - **0/thetamin** and **0/thetamax :** spatialized minimal and maximal saturation (replaces thetamin and thetamax in **transportProperties**)
 
+- **0/m** and **0/alpha :** spatialized Van Genuchten parameters (replace *m* and *alpha* in **transportProperties**)
 
 `Return to porousMultiphaseFoam main page <Home>`__
