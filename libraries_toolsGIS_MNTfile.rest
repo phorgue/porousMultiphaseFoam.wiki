@@ -44,7 +44,7 @@ The MNT file can be used in:
 
 - `groundwater2DFoam <solvers_groundwater2DFoam>`__ (TODO)
 - `groundwaterTransport2DFoam <solvers_groundwaterTransport2DFoam>`__ (TODO)
-- `stationaryGroundwater2DFoam <solvers_stationaryGroundwater2DFoam>`__
+- `steadyGroundwater2DFoam <solvers_steadyGroundwater2DFoam>`__
 
 
 `Return to porousMultiphaseFoam main page <Home>`__

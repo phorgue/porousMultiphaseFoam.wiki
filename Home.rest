@@ -17,9 +17,9 @@ Solvers
 - `impesFoam <solvers_impesFoam>`__ (TODO)
         Two-phase flow solver based on IMPES algorithm (permeability field is a **volScalarField**)
 - `porousScalarTransport2DFoam <solvers_porousScalarTransport2DFoam>`__
-        Multi-species transport on pre-computed 2D velocity/water height fields (typically **stationaryGroundwater2DFoam**)
+        Multi-species transport on pre-computed 2D velocity/water height fields (typically **steadyGroundwater2DFoam**)
 - `porousScalarTransportFoam <solvers_porousScalarTransportFoam>`__
-        Multi-species transport on pre-computed velocity/saturation fields (typically **stationaryGroundwaterFoam**)
+        Multi-species transport on pre-computed velocity/saturation fields (typically **steadyGroundwaterFoam**)
 - `steadyGroundwater2DFoam <solvers_steadyGroundwater2DFoam>`__
         Steady 2D modeling of groundwater (Shallow water flow applied to porous medium)
 - `steadyGroundwaterFoam <solvers_steadyGroundwaterFoam>`__

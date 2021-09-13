@@ -37,8 +37,8 @@ The **eventInfiltration** BC can be used with:
 - `groundwaterTransport2DFoam <solvers_groundwaterTransport2DFoam>`__
 - `groundwaterTransportFoam <solvers_groundwaterTransportFoam>`__
 - `impesFoam <solvers_impesFoam>`__
-- `stationaryGroundwater2DFoam <solvers_stationaryGroundwater2DFoam>`__
-- `stationaryGroundwaterFoam <solvers_stationaryGroundwaterFoam>`__
+- `steadyGroundwater2DFoam <solvers_steadyGroundwater2DFoam>`__
+- `steadyGroundwaterFoam <solvers_steadyGroundwaterFoam>`__
 
 
 `Return to porousMultiphaseFoam main page <Home>`__

@@ -53,7 +53,7 @@ The **infiltrationEventFile** class can be used in:
 
 - `groundwater2DFoam <solvers_groundwater2DFoam>`__
 - `groundwaterTransport2DFoam <solvers_groundwaterTransport2DFoam>`__
-- `stationaryGroundwater2DFoam <solvers_stationaryGroundwater2DFoam>`_
+- `steadyGroundwater2DFoam <solvers_steadyGroundwater2DFoam>`_
 
 
 `Return to porousMultiphaseFoam main page <Home>`__

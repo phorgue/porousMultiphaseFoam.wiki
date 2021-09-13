@@ -51,7 +51,7 @@ The *source flow rate* event file can be used in:
 - `groundwaterFoam <solvers_groundwaterFoam>`__
 - `groundwaterTransportFoam <solvers_groundwaterTransportFoam>`__
 - `impesFoam <solvers_impesFoam>`__
-- `stationaryGroundwaterFoam <solvers_stationaryGroundwaterFoam>`__
+- `steadyGroundwaterFoam <solvers_steadyGroundwaterFoam>`__
 
 The *source mass flow rate* event file can be used in:
 
