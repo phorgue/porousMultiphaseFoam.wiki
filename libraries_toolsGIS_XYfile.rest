@@ -5,8 +5,9 @@ Description
 -----------
 
 XY file handler/reader with linear interpolation (using three closest points).
-Accepts random point distribution in file but it is much slower than MNTfile interpolation (due to
-the point search).
+
+Accepts random point distribution in file but it is much slower than DEMfile interpolation (due to
+the 3 closest points search).
 
 Format
 ------

@@ -73,7 +73,7 @@ Libraries
             Defines time-varying (mass) flow-rate source term at specific position (X,Y,Z)
         - `infiltrationEventFile <libraries_toolsGIS_infiltrationEventFile>`__
             Defines time-varying infiltration velocity (uniform or distributed) for 2D solvers
-  - `MNTFile <libraries_toolsGIS_MNTfile>`__
-     MNT file handler/reader with bilinear interpolation function
+  - `DEMFile <libraries_toolsGIS_DEMfile>`__
+     DEM file handler/reader with bilinear interpolation function
   - `XYFile <libraries_toolsGIS_XYfile>`__
      XY file handler/reader with linear interpolation (using three closest points).

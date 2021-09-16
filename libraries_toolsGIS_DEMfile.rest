@@ -1,10 +1,10 @@
-MNTfile class
+DEMfile class
 =============
 
 Description
 -----------
 
-MNT file handler/reader with bilinear interpolation fonction for the porousMultiphaseFoam toolbox
+DEM file handler/reader with bilinear interpolation fonction for the porousMultiphaseFoam toolbox
 
 Format
 ------
@@ -34,13 +34,13 @@ In compatible solvers, the file name is specificied in **transportProperties** a
 
 .. code::
 
-  fileMNT "path/to/the/MNTFile";
+  fileDEM "path/to/the/DEMFile";
 
 
 Restrictions
 ------------
 
-The MNT file can be used in:
+The DEM file can be used in:
 
 - `groundwater2DFoam <solvers_groundwater2DFoam>`__ (TODO)
 - `groundwaterTransport2DFoam <solvers_groundwaterTransport2DFoam>`__ (TODO)

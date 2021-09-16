@@ -40,12 +40,12 @@ if considering a *flow rate source* and
 
     eventFileTracerSource "path/to/the/eventFile";
 
-if considering a "mass flow rate source*.
+if considering a *tracer source*.
 
 Restrictions
 ------------
 
-The *source flow rate* event file can be used in:
+The *flow rate source* event file can be used in:
 
 - `anisoImpesFoam <solvers_anisoImpesFoam>`__
 - `groundwaterFoam <solvers_groundwaterFoam>`__
@@ -53,7 +53,7 @@ The *source flow rate* event file can be used in:
 - `impesFoam <solvers_impesFoam>`__
 - `steadyGroundwaterFoam <solvers_steadyGroundwaterFoam>`__
 
-The *source mass flow rate* event file can be used in:
+The *tracer rate* event file can be used in:
 
 - `groundwaterTransportFoam <solvers_groundwaterTransportFoam>`__
 - `groundwaterTransport2DFoam <solvers_groundwaterTransportFoam>`__
