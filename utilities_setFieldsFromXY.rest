@@ -4,10 +4,10 @@ setFieldsFromXY utility
 Description
 -----------
 
-Initialize a given field y performing linear interpolation using 
+Initialize a given field y performing 3-points linear interpolation using
 values given as table **x y value** (related to the class **XYfile**)
 
-The file should in the form : 
+The file should be in the form :
 
 .. code::
 
@@ -28,7 +28,7 @@ Usage
 Options
 -------
 
-`-file` : **required** to specificy the MNT file used for bi-linear interpolation
+`-file` : **required** to specificy the file used for 3-points linear interpolation
 
 `-field` : **required** to specificy the field to interpolate
 

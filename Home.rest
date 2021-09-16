@@ -34,8 +34,8 @@ Utilities
         Initialise BC values for head-pressure (3D solvers) or potential (2D solvers) based on constant or STL file.
 - `setFieldsFromXY <utilities_setFieldsFromXY>`__
         Internal field initializer using **XYfile** (linear interpolation using random points)
-- `setFieldsFromMNT <utilities_setFieldsFromMNT>`__
-        Internal field initializer using **MNTfile** (bi-linear interpolation using ordered grid)
+- `setFieldsFromDEM <utilities_setFieldsFromDEM>`__
+        Internal field initializer using **DEMfile** (bi-linear interpolation using ordered grid)
 
 Libraries
 =========

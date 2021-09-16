@@ -1,11 +1,11 @@
-setFieldsFromMNT utility
+setFieldsFromDEM utility
 ========================
 
 Description
 -----------
 
-Set the permeability field by performing bilinear interpolation using 
-MNT file which should be in the form :
+Set the permeability field by performing bilinear interpolation using
+DEM file which should be in the form :
 
 .. code::
 
@@ -25,12 +25,12 @@ Usage
 
 .. code::
 
-    setFieldsFromMNT -file MNTfile -field field_to_initialize
+    setFieldsFromDEM -file DEMfile -field field_to_initialize
 
 Options
 -------
 
-`-file` : **required** to specificy the MNT file used for bi-linear interpolation
+`-file` : **required** to specificy the DEM file used for bi-linear interpolation
 
 `-field` : **required** to specificy the field to interpolate
 
