@@ -13,6 +13,8 @@ Configuration files
 
 **constant/transportProperties :**
 
+Example for one specie transport (or multi-species with similar properties):
+
 .. code::
 
   eps eps [0 0 0 0 0 0 0] 0.25; // porosity (can be volScalarField in constant/)
@@ -21,7 +23,7 @@ Configuration files
 
   porousTransport // specific dictionary for transport
   {
-    phaseName a; // to specify the flux field (phia here) or velocity field (Ua)
+    phaseName theta; // to specify the flux field (phitheta here) or velocity field (Utheta)
     Kd Kd [-1 3 0 0 0 0 0] 1e-3;
     rs rs [1 -3 0 0 0 0 0] 1000;
     epsTotal epsTotal [0 0 0 0 0 0 0] 0.30;
@@ -39,6 +41,9 @@ Configuration files
 
   eventFileTracerSource injectionFile.dat;  // to specify event file for time-dependent source term
 
+Example for multi-species properties can be found at `porousScalarTransportFoam <solvers_porousScalarTransportFoam>`__ page.
+
+
 **system/controlDict :**
 
 .. code::
@@ -51,20 +56,20 @@ Configuration files
 
     eventTimeTracking true; // to force the solver to compute solutions at each event time (patch/source/output)
 
-
 Required fields
 ---------------
 
 - **0/C :** The concentration field
 
-- **0/phia :** The pre-computed flux field where `a` can be changed  in `porousTransport` dictionary (can be computed using **0/Ua**)
-
 - **0/hwater :** The pre-computed water depth
+
+- **0/U :** Used to compute dispersion coefficient. Can be used to compute **0/phi** if not present (*Warning: velocity field U in FV formulation is usually reconstructed by interpolation from flux field phi and is not conservative, prefer the use of real phi field from flow field simulation*
+
 
 Optional fields
 ---------------
 
-- **0/Ua :** Used to compute **0/phia** if not present
+- **0/phi:** The pre-computed flux field where `a` can be changed  in `porousTransport` dictionary (can be initialized using **0/U**)
 
 - Other spatially defined parameters : **alphaL** , **alphaT**, **eps**
 

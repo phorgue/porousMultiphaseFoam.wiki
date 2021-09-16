@@ -44,7 +44,6 @@ Configuration files
 
     porousTransport // specific dictionary for transport
     {
-        phaseName a; // to specify the flux field (phia here) or velocity field (Ua)
         Kd Kd [-1 3 0 0 0 0 0] 1e-3;
         rs rs [1 -3 0 0 0 0 0] 1000;
         epsTotal epsTotal [0 0 0 0 0 0 0] 0.30;
