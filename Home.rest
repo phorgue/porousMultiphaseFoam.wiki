@@ -28,9 +28,9 @@ Solvers
 Utilities
 =========
 
-- `darcyFoam <utilities_darcyFoam>`__ (TODO)
+- `darcyFoam <utilities_darcyFoam>`__
         Stationary computation of one-phase Darcy's flow (pressure/velocity)
-- `setBoundaryHeadPressure <utilities_setBoundaryHeadPressure>`__ (TODO)
+- `setBoundaryWaterLevel <utilities_setBoundaryWaterLevel>`__
         Initialise BC values for head-pressure (3D solvers) or potential (2D solvers) based on constant or STL file.
 - `setFieldsFromXY <utilities_setFieldsFromXY>`__
         Internal field initializer using **XYfile** (linear interpolation using random points)
@@ -51,10 +51,6 @@ Libraries
         Specie/concentration **fixedValue** BC to impose constant and/or variable flux (use **eventFile** class)
   - `eventInfiltration <libraries_porousBoundaryConditions_eventInfiltration>`__
         Velocity **fixedValue** BC to impose variable infiltration (use **eventFile** class)
-  - `fixedHeadPressure <libraries_porousBoundaryConditions_fixedHeadPressure>`__ (TODO)
-        Head pressure **fixedValue** BC to impose constant potential for 3D groundwater solvers
-  - `fixedHeadPressureSTL <libraries_porousBoundaryConditions_fixedHeadPressureSTL>`__ (TODO)
-        Head pressure **fixedValue** BC to impose STL-based potential for 3D groundwater solvers
 
 
 *porousModels*
