@@ -43,9 +43,9 @@ Libraries
 *porousBoundaryConditions*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-  - `darcyGradPressure <libraries_porousBoundaryConditions_darcyGradPressure>`__ (TODO)
+  - `darcyGradPressure <libraries_porousBoundaryConditions_darcyGradPressure>`__
         Pressure **fixedGradient** BC to impose Darcy velocity
-  - `darcyGradPressureAniso <libraries_porousBoundaryConditions_darcyGradPressureAniso>`__ (TODO)
+  - `darcyGradPressureAniso <libraries_porousBoundaryConditions_darcyGradPressureAniso>`__
         Pressure **fixedGradient** BC to impose Darcy velocity when permeability field K is a **volTensorField**
   - `eventFlux <libraries_porousBoundaryConditions_eventFlux>`__
         Specie/concentration **fixedValue** BC to impose constant and/or variable flux (use **eventFile** class)

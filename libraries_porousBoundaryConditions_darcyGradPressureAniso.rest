@@ -1,7 +1,33 @@
 darcyGradPressureAniso BC
 =========================
 
-TODO
+Description
+-----------
+This boundary condition provides a fixed gra^dient condition for pressure **p** for a fixed velocity boundary condition when using the solver `anisoImpesFoam <solvers_anisoImpesFoam>`__. For more details about the pressure gradient computation, you can refer to `darcyGradPressure <libraries_porousBoundaryConditions_darcyGradPressure>`__.
 
+In `anisoImpesFoam <solvers_anisoImpesFoam>`__, the permeability field **K** is *tensorial* and requires specific computation.
+
+Usage
+-----
+
+.. code::
+
+    <patchName>
+    {
+        type            darcyGradPressureAniso;
+        phiName         phi; // optional (phi by default)
+        value           uniform 0; // optional initial value (necessary for paraview display)
+    }
+
+Comments
+--------
+
+This boundary generally requires a *fixedValue* BC on velocity which may be variable in time and in space (**darcyGradPressureAniso** update pressure gradient at each time iteration).
+
+
+Improvement
+-----------
+
+It is planned to merge this boundary condition to `darcyGradPressure <libraries_porousBoundaryConditions_darcyGradPressure>`__ by developing a *templated* boundary conditions, accepting both scalar and tensorial permeability fields.
 
 `Return to porousMultiphaseFoam main page <Home>`__
