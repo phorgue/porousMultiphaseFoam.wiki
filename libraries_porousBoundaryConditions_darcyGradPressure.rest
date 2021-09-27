@@ -17,11 +17,17 @@ Solver specificities
 - saturated *quasi-2D* solvers (`groundwater2DFoam <solvers_groundwater2DFoam>`__, `groundwaterTransport2DFoam <solvers_groundwaterTransport2DFoam>`__, `steadyGroundwater2DFoam <solvers_steadyGroundwater2DFoam>`__) : **phiG = 0**
 
 - Phase mobility expression:
+
     - Two-phase flow solver: **M = K x kr / mu** with **K** the permeability, **kr** the relative permeability and **mu** the dynamic viscosity.
+
         `impesFoam <solvers_impesFoam>`__
+
     - saturated *quasi-2D* solvers: **K x g x rho / mu**: with **g** the gravity and **rho** the density
+
         `groundwater2DFoam <solvers_groundwater2DFoam>`__, `groundwaterTransport2DFoam <solvers_groundwaterTransport2DFoam>`__, `steadyGroundwater2DFoam <solvers_steadyGroundwater2DFoam>`__
+
     - unsaturated *groundwater* solvers: **K x g x rho x kr / mu**
+
         `groundwaterFoam <solvers_groundwaterFoam>`__, `groundwaterTransportFoam <solvers_groundwaterTransportFoam>`__, `steadyGroundwaterFoam <solvers_steadyGroundwaterFoam>`__
 
 
@@ -40,7 +46,7 @@ Usage
 Comments
 --------
 
-This boundary generally requires a *fixedValue* BC on velocity which may be variable in time and in space (**darcyGradPressure** update pressure gradient at each time iteration).
+This boundary generally requires a *fixedValue* BC on velocity which may be variable in time and in space (**darcyGradPressure** updates pressure gradient at each time iteration).
 
 Restrictions
 ------------
